@@ -1,0 +1,118 @@
+# Network IDS Configuration
+
+# Model Configuration
+model_config:
+  # Data Loading
+  initial_sample_size: 0.3
+  n_features: 30
+  min_auc_threshold: 0.95
+  
+  # LightGBM Parameters
+  lgb_params:
+    boosting_type: 'gbdt'
+    objective: 'binary'
+    metric: 'auc'
+    device: 'gpu'
+    gpu_platform_id: 0
+    gpu_device_id: 0
+    num_leaves: 63
+    max_depth: 12
+    learning_rate: 0.1
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    bagging_freq: 5
+    min_data_in_leaf: 30
+    verbose: -1
+    random_state: 42
+  
+  # Training Control
+  num_boost_round: 300
+  early_stopping_rounds: 30
+  
+  # Feature Selection
+  correlation_threshold: 0.95
+  numeric_features:
+    - 'Flow Duration'
+    - 'Total Fwd Packets'
+    - 'Total Backward Packets'
+    - 'Total Length of Fwd Packets'
+    - 'Total Length of Bwd Packets'
+    - 'Fwd Packet Length Max'
+    - 'Fwd Packet Length Min'
+    - 'Fwd Packet Length Mean'
+    - 'Fwd Packet Length Std'
+    - 'Bwd Packet Length Max'
+    - 'Bwd Packet Length Min'
+    - 'Bwd Packet Length Mean'
+    - 'Bwd Packet Length Std'
+    - 'Flow Bytes/s'
+    - 'Flow Packets/s'
+    - 'Flow IAT Mean'
+    - 'Flow IAT Std'
+    - 'Flow IAT Max'
+    - 'Flow IAT Min'
+    - 'Fwd IAT Total'
+    - 'Fwd IAT Mean'
+    - 'Fwd IAT Std'
+    - 'Fwd IAT Max'
+    - 'Fwd IAT Min'
+    - 'Bwd IAT Total'
+    - 'Bwd IAT Mean'
+    - 'Bwd IAT Std'
+    - 'Bwd IAT Max'
+    - 'Bwd IAT Min'
+
+# Dashboard Settings
+dashboard:
+  refresh_rate: 1  # seconds
+  max_history: 1000  # number of records to keep
+  theme: "dark"
+  port: 8501
+
+# Detection Settings
+detection:
+  confidence_threshold: 0.85
+  batch_size: 32
+  feature_importance_threshold: 0.05
+  model_path: "models/model.joblib"
+  scaler_path: "models/scaler.joblib"
+
+# Attack Simulation
+simulation:
+  ddos:
+    max_packets_per_second: 1000
+    duration_range: [5, 30]
+  port_scan:
+    ports_range: [1, 65535]
+    scan_rate: 100
+  bruteforce:
+    max_attempts: 50
+    delay: 0.1
+
+# Database
+database:
+  path: "data/threats.db"
+  backup_interval: 86400  # 24 hours in seconds
+  max_size_mb: 1000
+
+# Logging
+logging:
+  level: "INFO"
+  file_path: "logs/nids.log"
+  max_size_mb: 100
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Network
+network:
+  interface: "any"
+  capture_timeout: 1000
+  packet_buffer: 2048
+  monitored_protocols: ["TCP", "UDP", "ICMP"]
+
+# Security
+security:
+  max_failed_attempts: 3
+  lockout_duration: 300  # seconds
+  allowed_ips: ["127.0.0.1", "192.168.0.0/16"]
+  blocked_ips: []
