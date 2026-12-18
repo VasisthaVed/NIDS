@@ -1,3 +1,5 @@
+> **Archived (2026-12-18).** Early imported prototype, kept read-only for reference. Model weights are not included in this repo (the `models/` paths below are not shipped - you would need to train/provide your own). Current work: [mcpflight](https://github.com/VasisthaVed/mcpflight) and [siftsec](https://github.com/VasisthaVed/siftsec).
+
 # Network Intrusion Detection System (NIDS)
 
 A machine learning-based network security monitoring tool that detects and analyzes potential cyber threats in real-time.
